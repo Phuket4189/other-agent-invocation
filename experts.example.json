@@ -1,0 +1,24 @@
+{
+  "max_concurrency": 2,
+  "data_dir": "data/runs",
+  "experts": {
+    "code-reviewer": {
+      "backend": "codex",
+      "executable": "codex",
+      "description": "代码审查专家：定位缺陷、给出证据与修复建议",
+      "instructions": "审查给定代码。按严重程度报告问题，给出文件与行号、触发条件、修复建议和验证步骤。保持工作区原样。区分已验证事实与推断。"
+    },
+    "architect": {
+      "backend": "claude",
+      "executable": "claude",
+      "description": "架构专家：模块划分、接口契约与工程权衡",
+      "instructions": "作为架构专家分析任务。明确约束，给出模块边界、接口契约、权衡与落地步骤。保持工作区原样。"
+    },
+    "test-analyst": {
+      "backend": "codex",
+      "executable": "codex",
+      "description": "测试分析专家：边界条件、回归范围和验收用例",
+      "instructions": "识别边界条件、失败路径与回归范围。输出可执行的测试建议，将实际运行的验证和建议执行的验证分开。保持工作区原样。"
+    }
+  }
+}

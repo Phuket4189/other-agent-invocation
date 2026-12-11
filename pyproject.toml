@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "other-agent-invocation"
+version = "0.1.0"
+description = "Delegate expert tasks to local agent CLIs over MCP"
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.20,<2"]
+
+[project.scripts]
+other-agent-invocation = "oai_bridge.server:main"
+
+[tool.setuptools.packages.find]
+include = ["oai_bridge*"]
